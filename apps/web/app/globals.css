@@ -57,21 +57,43 @@ h3 { font-family: var(--mkl-font-heading); font-size: .9rem; margin: 1.75rem 0 .
 .url-row { align-items: center; display: flex; gap: .7rem; }
 code { background: var(--surface-sunken); border: 1px solid var(--mkl-slate); border-radius: .4rem; color: #f8fafc; display: block; flex: 1; overflow-wrap: anywhere; padding: .75rem; }
 .muted, small { color: var(--text-muted); }
-.error { background: #4a1f2a; border: 1px solid #b8435a; border-radius: .5rem; color: #ffdce3; margin-top: 1.5rem; padding: .8rem 1rem; }
+.error { overflow-wrap: anywhere; background: #4a1f2a; border: 1px solid #b8435a; border-radius: .5rem; color: #ffdce3; margin-top: 1.5rem; padding: .8rem 1rem; }
 .section-heading { align-items: center; display: flex; justify-content: space-between; gap: 1rem; }
 .secondary { background: var(--mkl-ink); color: var(--mkl-offwhite); }
 .secondary:hover:not(:disabled) { background: color-mix(in srgb, white 12%, var(--mkl-ink)); }
-.empty { color: var(--text-muted); margin: 2rem 0 .5rem; }
+.empty { color: var(--text-muted); margin: 2rem 0 .5rem; overflow-wrap: anywhere; }
 .endpoint-stats { color: var(--link); font-size: .9rem; }
+.endpoint-card .muted, .endpoint-stats { overflow-wrap: anywhere; }
+#endpoint-heading { scroll-margin-top: 1rem; }
+#endpoint-heading:focus-visible, .expired-message:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.hero-below { margin-top: 2.5rem; }
+.forget-action { border-top: 1px solid var(--border); margin-top: 1.25rem; padding-top: 1.25rem; }
+.forget-confirm p { margin: 0 0 .8rem; overflow-wrap: anywhere; }
+.forget-confirm-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.danger { background: #b8435a; color: #fff; }
+.danger:hover:not(:disabled) { background: color-mix(in srgb, #b8435a 88%, white); }
+.expired-message { margin-bottom: 1rem; }
+.expired-message p { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
 .search-label { color: var(--text-muted); display: block; font-size: .85rem; margin-bottom: .35rem; }
 .request-search { background: #fff; border: 1px solid var(--border); border-radius: .4rem; color: var(--text); font: inherit; margin-bottom: .8rem; padding: .7rem; width: 100%; }
 .detail-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem; }
 .request-layout { display: grid; gap: 1.5rem; grid-template-columns: minmax(15rem, .8fr) minmax(0, 1.2fr); }
-.request-list { display: grid; gap: .45rem; list-style: none; margin: 0; padding: 0; }
-.request { background: #fff; border: 1px solid var(--border-soft); color: var(--text); display: grid; font-weight: 400; gap: .3rem; text-align: left; width: 100%; }
+.request-layout > * { min-width: 0; }
+.request-list { display: grid; gap: .45rem; grid-template-columns: minmax(0, 1fr); list-style: none; margin: 0; padding: 0; }
+.request-list li { min-width: 0; }
+.request { background: #fff; border: 1px solid var(--border-soft); color: var(--text); display: grid; font-weight: 400; gap: .3rem; grid-template-columns: minmax(0, 1fr); min-width: 0; text-align: left; width: 100%; }
+.request span, .request small { overflow-wrap: anywhere; }
 .request.active { outline: 2px solid var(--accent); }
 .method { color: var(--link); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8em; font-weight: 800; letter-spacing: .06em; }
 .detail { min-width: 0; }
+.detail h2, .detail .muted { overflow-wrap: anywhere; }
+.detail { scroll-margin-top: .75rem; }
+.detail:focus-visible, .detail h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.back-button { margin-bottom: 1rem; }
+.error.inline { margin-top: .8rem; }
+.error.inline p { margin: 0; }
+.curl-fallback { margin-top: .6rem; }
+@media (min-width: 701px) { .detail { align-self: start; max-height: calc(100vh - 2rem); overflow: auto; position: sticky; top: 1rem; } }
 dl { margin: 0; }
 dl div { border-bottom: 1px solid var(--border-soft); display: grid; gap: .5rem; grid-template-columns: minmax(8rem, .45fr) 1fr; padding: .45rem 0; }
 dt { color: var(--mkl-slate); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }

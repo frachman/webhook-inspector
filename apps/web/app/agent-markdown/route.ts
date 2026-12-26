@@ -5,7 +5,7 @@ and bodies before connecting an integration to production.
 
 ## Quick start
 
-1. Create an endpoint with \`POST /api/endpoints\`.
+1. Create an endpoint with \`POST /api/backend/endpoints\`.
 2. Send a request to the returned \`webhookUrl\`.
 3. Use the returned \`endpointId\` and one-time \`viewerToken\` to inspect captured requests.
 

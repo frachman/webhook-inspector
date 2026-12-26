@@ -10,7 +10,7 @@ the disposable inspection flow.
 
 Create a temporary inspection endpoint with:
 
-\`POST /api/endpoints\`
+\`POST /api/backend/endpoints\`
 
 The optional JSON field \`ttlHours\` controls the endpoint lifetime. The
 response provides:
@@ -25,8 +25,8 @@ Send supported webhook requests to \`webhookUrl\` without an authorization
 header. Use the one-time \`viewerToken\` with the \`Authorization: Bearer\`
 header when calling:
 
-- \`GET /api/endpoints/{endpointId}/requests\`
-- \`GET /api/endpoints/{endpointId}/requests/{requestId}\`
+- \`GET /api/backend/endpoints/{endpointId}/requests\`
+- \`GET /api/backend/endpoints/{endpointId}/requests/{requestId}\`
 
 Viewer tokens are not included in URLs and are not stored directly by the
 service. Do not log, share, or commit them. Endpoints and captured requests
