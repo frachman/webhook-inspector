@@ -26,10 +26,12 @@ removed through the database relationship.
 | `401` | Viewer API: the bearer viewer token is missing or wrong for the endpoint. |
 | `404` | Webhook URL: unknown key, an expired endpoint, or extra path segments after `/w/<key>`. Viewer API: unknown or expired endpoint, or an unknown request ID. An expired endpoint returns `404` even with a valid viewer token. |
 | `413` | Request body larger than the body limit (256 KiB by default). The body is checked before the endpoint, so an oversized request to an unknown URL also returns `413`. |
-| `429` | Too many requests from your address in the current one-minute window. The `Retry-After` header gives the seconds to wait (1 to 60); the viewer shows "Try again in N seconds". |
+| `429` | Rate limit reached for the current one-minute window. The `Retry-After` header gives the seconds to wait (1 to 60); the viewer shows "Try again in N seconds". |
 
 Rate limits are counted separately for the webhook URL (`/w/`) and the API
-(`/api/`), by default 120 and 60 requests per minute for each client address.
+(`/api/`), by default 120 and 60 requests per minute for each address that the
+API sees. When requests pass through the web app, as `/w/` and `/api/backend/`
+do, the API sees the web app's address, so all users share these limits.
 A successful capture returns `202 Accepted`.
 
 These values are deployment configuration defaults and may be changed by the
