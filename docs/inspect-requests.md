@@ -21,8 +21,11 @@ Use the one-time viewer token as a bearer credential:
 ```bash
 curl -sS \
   -H "Authorization: Bearer $VIEWER_TOKEN" \
-  "https://hookbin.mikrolyt.com/api/endpoints/$ENDPOINT_ID/requests"
+  "https://hookbin.mikrolyt.com/api/backend/endpoints/$ENDPOINT_ID/requests"
 ```
 
 Keep both `$VIEWER_TOKEN` and `$ENDPOINT_ID` private. The viewer token grants
 access to the captures for that endpoint.
+
+Error responses (401, 404, 429) are listed in
+[Lifecycle and limits](lifecycle-and-limits.md#error-responses).

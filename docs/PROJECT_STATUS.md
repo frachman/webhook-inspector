@@ -38,8 +38,9 @@ not an operational deployment record.
 - Configurable body limit, defaulting to 256 KB.
 - Actuator health and info exposure.
 - Next.js web viewer for anonymous endpoint creation.
-- Browser-local storage of the endpoint ID and viewer token for the active
-  anonymous session, with an in-memory fallback for browsers that block local
+- Browser-local storage of the endpoint ID and viewer token. It persists after
+  the browser closes, until the endpoint is forgotten, expires, or site data is
+  cleared. There is an in-memory fallback for browsers that block local
   storage.
 - Copyable webhook URL, captured-request list, and request-detail view.
 - Captured textual bodies are rendered as text inside a `pre` element; captured
@@ -210,3 +211,64 @@ milestone when it is completed.
 - The product name "Hookbin" is restored on the landing h1, page title, JSON-LD, and usage-guide copy; the header uses the mikrolyt.com brand pattern (yellow M badge + "mikrolyt." wordmark + "Hookbin · M01" product tag + route stripe), and the footer links to mikrolyt.com. The UI is light-themed (off-white/ink) to match mikrolyt.com and docs.mikrolyt.com.
 - Metadata: title "Hookbin by Mikrolyt — Webhook Inspector", og:site_name "Mikrolyt".
 - Verified: `next build` for apps/web succeeds locally. Not yet verified: browser visual pass and production deployment; the branch is not merged.
+
+## Hookbin Web Fixes Port (2026-12-26, branch frachman/port-hookbin-fixes)
+
+What now works (ported from the Mikrolyt monorepo's `apps/hookbin-web` at
+commit 63fb725, PR 24; `apps/web/app` is identical to it except that Google
+Analytics is not included here):
+
+- Layout once an endpoint exists, request detail (stacked on phones with a Back
+  button, sticky on wide screens), and on-screen error messages next to the
+  action that failed, with distinct 401, 404, 429 (with the `Retry-After` wait)
+  and network messages.
+- No horizontal scroll at 320, 390 and 1440 px.
+- English and Indonesian text from `app/i18n.ts`, with `<html lang>` following
+  the chosen language.
+- Expired-endpoint state, including an endpoint that expires while the page is
+  open.
+- Guide corrections in `docs/`: credentials persist after the browser closes;
+  error codes 401, 404, 413 and 429 are in one table in
+  `lifecycle-and-limits.md`; access stops at expiry before the data is deleted;
+  only the exact webhook URL is accepted (extra path segments return 404); the
+  public API address is `/api/backend/endpoints` because the web app forwards
+  only `/api/backend/*` and `/w/*`. The same wrong address is fixed in the
+  `openapi.json`, `auth.md` and agent-markdown routes.
+- Browser tests in `apps/web/tests/browser` (`npm run test:browser`). They need
+  `@playwright/test` 1.64.0 (dev dependency, exact pin) and run against an
+  already running web and API stack plus its PostgreSQL container; see the
+  environment variables in `playwright.config.mts` and `helpers.mts`. They are
+  not part of CI.
+
+Verification actually run (2026-12-26):
+
+- `npx tsc --noEmit` in `apps/web`: passed.
+- `next build` through `docker build -f apps/web/Dockerfile`: passed.
+- Browser tests against the built web image, the built API image and
+  PostgreSQL 17, in containers: the last full run had 108 passed, 0 failed,
+  0 skipped. Two earlier full runs had 107 passed and 1 failed (the
+  `i18n.spec.mts` race noted below); that test passed 5 of 5 when run alone and
+  passes after the wait was added.
+- Guide statements checked with real requests on that stack: 404 on
+  `/api/endpoints` through the web app, 200 on `/api/backend/endpoints`, 202 on
+  the exact webhook URL (with query string), 404 on `/w/<key>/extra`, 413 for
+  a 300000-byte body, 401 for a wrong or missing token, 404 for unknown or
+  expired endpoints (also with the right token), and 429 with
+  `Retry-After: 60` at a limit of 2 per minute.
+- Not run: `./scripts/project.sh verify` (no API change; Java and Maven are not
+  installed on this host), real phones, Safari and Firefox, screen readers.
+
+Decisions to preserve:
+
+- Interface text stays identical to the monorepo; change `app/i18n.ts` there and
+  here together.
+- Keep the browser test files as `.mts`: `tsconfig.json` includes `**/*.ts` and
+  the Docker build does not install Playwright.
+- A trailing slash on the webhook URL is redirected (308) by the web app; only
+  the exact URL captures.
+
+Known limitations: the browser tests are local only; one assertion in
+`i18n.spec.mts` now waits for the request detail before reading the page
+text (it failed in two full runs without that wait).
+
+Recommended next milestone: unchanged (usage metrics baseline and alerting).

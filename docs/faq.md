@@ -21,5 +21,7 @@ different and must remain private because it authorizes access to captures.
 
 ## What happens when an endpoint expires?
 
-The endpoint stops accepting captures and is removed by scheduled cleanup. Its
-captured requests are removed with it.
+Access stops immediately at the expiry time: the webhook URL returns `404` and
+the viewer can no longer read the endpoint or its captures. The data is deleted
+later by scheduled cleanup, so it can still be stored for a short time after
+access has stopped. See [Lifecycle and limits](lifecycle-and-limits.md).

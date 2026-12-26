@@ -5,7 +5,7 @@ Stripe, GitHub, payment gateways, and other integrations.
 
 ## Create an endpoint
 
-Send a JSON request to \`POST /api/endpoints\`. You may provide \`ttlHours\`
+Send a JSON request to \`POST /api/backend/endpoints\`. You may provide \`ttlHours\`
 between 1 and 168. The response includes a \`webhookUrl\`, \`endpointId\`, and
 one-time \`viewerToken\`.
 
@@ -19,8 +19,8 @@ body, and timestamps.
 
 Use \`Authorization: Bearer VIEWER_TOKEN\` with the viewer API:
 
-- \`GET /api/endpoints/{endpointId}/requests\`
-- \`GET /api/endpoints/{endpointId}/requests/{requestId}\`
+- \`GET /api/backend/endpoints/{endpointId}/requests\`
+- \`GET /api/backend/endpoints/{endpointId}/requests/{requestId}\`
 
 Use synthetic, non-sensitive data while testing. Endpoints and captured
 requests expire automatically.

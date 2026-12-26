@@ -14,12 +14,24 @@ const curlExample = [
 export default function DocsPage() {
   const [language, setLanguage] = useState<Language>("en");
   useEffect(() => {
-    const saved = window.localStorage.getItem("webhook-inspector.language");
+    let saved: string | null = null;
+    try {
+      saved = window.localStorage.getItem("webhook-inspector.language");
+    } catch {
+      // Storage may be blocked.
+    }
     if (saved === "en" || saved === "id") setLanguage(saved);
   }, []);
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
   function changeLanguage(next: Language) {
     setLanguage(next);
-    window.localStorage.setItem("webhook-inspector.language", next);
+    try {
+      window.localStorage.setItem("webhook-inspector.language", next);
+    } catch {
+      // Storage may be blocked; the choice then lasts for this page view only.
+    }
   }
 
   return (
@@ -36,7 +48,7 @@ export default function DocsPage() {
       <header className="site-header">
         <div className="site-header-inner">
           <a className="brand" href="https://mikrolyt.com"><span className="brand-mark">M</span><span className="wordmark">Hookbin <small>by Mikrolyt</small><span className="dot">.</span></span></a>
-          <LanguageToggle language={language} onChange={changeLanguage} />
+          <LanguageToggle language={language} onChange={changeLanguage} label={language === "id" ? "Bahasa" : "Language"} />
         </div>
       </header>
       <div className="route-stripe" />

@@ -23,7 +23,7 @@ export async function GET() {
       },
       servers: [{ url: origin }],
       paths: {
-        "/api/endpoints": {
+        "/api/backend/endpoints": {
           post: {
             summary: "Create a disposable endpoint",
             requestBody: {
