@@ -9,6 +9,10 @@ Create a temporary webhook URL, send requests from any service or terminal,
 then inspect the method, query string, headers, and body in a private viewer.
 The hosted usage guide is available at [docs.mikrolyt.com/hookbin](https://docs.mikrolyt.com/hookbin).
 
+The hosted Hookbin service is maintained in a private Mikrolyt monorepo. This
+repository is the open source version: it is updated by hand to follow that
+code, may lag behind it, and leaves out private infrastructure and analytics.
+
 The repository is a small monorepo:
 
 - `apps/api` — Spring Boot API and webhook receiver

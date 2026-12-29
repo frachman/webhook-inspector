@@ -272,3 +272,40 @@ Known limitations: the browser tests are local only; one assertion in
 text (it failed in two full runs without that wait).
 
 Recommended next milestone: unchanged (usage metrics baseline and alerting).
+
+## Hookbin Sync: Rate Limit and Route Mark (2026-12-29)
+
+What now works (ported from the Mikrolyt monorepo: `RateLimitFilter`,
+`RateLimitProperties`, `WebhookController` and their tests from PR 26, and the
+route-mark icon and monospace technical values from PR 30):
+
+- Optional per-client rate limit behind a reverse proxy. With
+  `HOOKBIN_PROXY_KEY` (at least 32 characters) set, a request that carries the
+  same value in `X-Hookbin-Proxy-Key` is counted by the address in
+  `X-Hookbin-Client-IP` (IPv4 per address, IPv6 per /64). Without the variable
+  (the default) nothing changes: the peer address is the key.
+- The two headers are never stored with captured requests.
+- Expired rate-limit windows are dropped before others when the tracked-key
+  bound is reached.
+- Web header uses the route-mark icon; request paths and content types are
+  monospace.
+- `docs/security.md`, `docs/lifecycle-and-limits.md`, `deploy/hookbin.env.example`
+  and the Compose template describe the setting.
+
+Not ported on purpose: the Mikrolyt Sans font (the web app keeps Inter and Space
+Grotesk), Google Analytics and the cookie/consent bar, the shared monorepo
+brand folder, and the website/docs apps.
+
+Verification actually run (2026-12-29): Maven `verify` for `apps/api` in a
+`maven:3.9-eclipse-temurin-17` container with a Testcontainers PostgreSQL
+(RateLimitFilterTest 11 and WebhookVerticalSliceIntegrationTest 7, all passed);
+`tsc --noEmit` and `next build` in `apps/web`; browser tests against the built
+API jar, `next start` and PostgreSQL 17 (107 passed, 1 skipped, 0 failed).
+Not run: a real reverse proxy sending the two headers, real phones, Safari and
+Firefox. Whether the Next.js proxy forwards those headers to the API was not
+verified.
+
+Decisions to preserve: header names and the 32-character minimum match the
+monorepo; keep the key out of the repository.
+
+Recommended next milestone: unchanged (usage metrics baseline and alerting).

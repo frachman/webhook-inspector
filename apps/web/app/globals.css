@@ -32,7 +32,7 @@ main { margin: 0 auto; max-width: 72rem; padding: 2.5rem 1.25rem 4rem; }
 .site-header { background: color-mix(in srgb, var(--mkl-offwhite) 95%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border-soft); }
 .site-header-inner { align-items: center; display: flex; gap: 1rem; justify-content: space-between; margin: 0 auto; max-width: 72rem; padding: 1rem 1.25rem; }
 .brand { align-items: center; color: var(--text); display: inline-flex; gap: .6rem; text-decoration: none; }
-.brand .brand-mark { background: var(--mkl-yellow); color: var(--mkl-ink); display: grid; font-family: var(--mkl-font-heading); font-size: .95rem; font-weight: 900; height: 2.1rem; place-items: center; width: 2.1rem; }
+.brand .brand-mark { border-radius: 0; display: block; flex: none; height: 34px; width: 34px; }
 .brand .wordmark { font-family: var(--mkl-font-heading); font-size: 1.25rem; font-weight: 800; letter-spacing: -.04em; white-space: nowrap; }
 .brand .wordmark small { color: var(--text-muted); font-size: .78rem; font-weight: 700; letter-spacing: 0; margin-left: .15rem; }
 .brand .dot { color: var(--mkl-green); }
@@ -119,3 +119,7 @@ pre { background: var(--surface-sunken); border: 1px solid var(--mkl-slate); bor
 .site-footer a { color: var(--link); font-weight: 700; text-decoration: none; }
 .site-footer a:hover { color: var(--link-hover); text-decoration: underline; }
 @media (max-width: 700px) { main { padding-top: 2rem; } .url-row, .request-layout { display: grid; grid-template-columns: 1fr; } dl div { grid-template-columns: 1fr; gap: .2rem; } .site-header-inner { flex-wrap: wrap; } }
+
+/* Technical values stay monospace. */
+.path, .content-type, dd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.detail h2 .path { letter-spacing: 0; }
