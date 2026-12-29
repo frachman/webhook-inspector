@@ -1,5 +1,6 @@
 package id.farandy.webhookinspector.api;
 
+import id.farandy.webhookinspector.RateLimitFilter;
 import id.farandy.webhookinspector.WebhookProperties;
 import id.farandy.webhookinspector.api.EndpointApi.CapturedResponse;
 import id.farandy.webhookinspector.domain.CapturedRequestEntity;
@@ -12,6 +13,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -22,6 +24,15 @@ import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 public class WebhookController {
+
+    /**
+     * Headers added by the ingress proxy for Hookbin itself. They are never
+     * stored: the proxy key is a secret, and captured headers are shown to
+     * whoever holds the endpoint's viewer token.
+     */
+    private static final Set<String> INTERNAL_HEADERS = Set.of(
+            RateLimitFilter.PROXY_KEY_HEADER.toLowerCase(Locale.ROOT),
+            RateLimitFilter.CLIENT_IP_HEADER.toLowerCase(Locale.ROOT));
 
     private final EndpointService endpointService;
     private final WebhookProperties properties;
@@ -65,7 +76,11 @@ public class WebhookController {
     private Map<String, List<String>> headers(HttpServletRequest request) {
         Map<String, List<String>> headers = new LinkedHashMap<>();
         for (String name : Collections.list(request.getHeaderNames())) {
-            headers.put(name.toLowerCase(Locale.ROOT), new ArrayList<>(Collections.list(request.getHeaders(name))));
+            String normalized = name.toLowerCase(Locale.ROOT);
+            if (INTERNAL_HEADERS.contains(normalized)) {
+                continue;
+            }
+            headers.put(normalized, new ArrayList<>(Collections.list(request.getHeaders(name))));
         }
         return headers;
     }

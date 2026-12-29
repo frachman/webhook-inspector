@@ -31,7 +31,8 @@ removed through the database relationship.
 Rate limits are counted separately for the webhook URL (`/w/`) and the API
 (`/api/`), by default 120 and 60 requests per minute for each address that the
 API sees. When requests pass through the web app, as `/w/` and `/api/backend/`
-do, the API sees the web app's address, so all users share these limits.
+do, the API sees the web app's address, so all users share these limits. An operator can instead key the limits by
+client address with a trusted proxy key; see [security](security.md).
 A successful capture returns `202 Accepted`.
 
 These values are deployment configuration defaults and may be changed by the

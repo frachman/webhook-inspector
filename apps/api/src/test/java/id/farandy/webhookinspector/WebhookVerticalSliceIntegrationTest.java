@@ -115,6 +115,48 @@ class WebhookVerticalSliceIntegrationTest {
     }
 
     @Test
+    void neverStoresOrReturnsHookbinProxyHeaders() throws Exception {
+        MvcResult createResult = mockMvc.perform(post("/api/endpoints")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{}"))
+                .andExpect(status().isOk())
+                .andReturn();
+        String createJson = createResult.getResponse().getContentAsString();
+        String endpointId = JsonPath.read(createJson, "$.endpointId");
+        String viewerToken = JsonPath.read(createJson, "$.viewerToken");
+        String webhookUrl = JsonPath.read(createJson, "$.webhookUrl");
+        String publicPath = webhookUrl.substring(webhookUrl.indexOf("/w/"));
+
+        MvcResult captureResult = mockMvc.perform(post(publicPath)
+                        .contentType(MediaType.TEXT_PLAIN)
+                        .header("X-Hookbin-Proxy-Key", "proxy-secret-that-must-never-be-stored")
+                        .header("x-hookbin-client-ip", "198.51.100.7")
+                        .header("X-Webhook-Signature", "kept")
+                        .content("payload"))
+                .andExpect(status().isAccepted())
+                .andReturn();
+        String requestId = JsonPath.read(captureResult.getResponse().getContentAsString(), "$.requestId");
+
+        CapturedRequestEntity stored = capturedRequestRepository.findById(UUID.fromString(requestId)).orElseThrow();
+        org.assertj.core.api.Assertions.assertThat(stored.getHeaders())
+                .doesNotContainKeys("x-hookbin-proxy-key", "x-hookbin-client-ip")
+                .containsKey("x-webhook-signature");
+        org.assertj.core.api.Assertions.assertThat(stored.getHeaders().toString())
+                .doesNotContain("proxy-secret-that-must-never-be-stored");
+
+        MvcResult detail = mockMvc.perform(get("/api/endpoints/{endpointId}/requests/{requestId}", endpointId, requestId)
+                        .header("Authorization", "Bearer " + viewerToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.headers['x-hookbin-proxy-key']").doesNotExist())
+                .andExpect(jsonPath("$.headers['x-hookbin-client-ip']").doesNotExist())
+                .andExpect(jsonPath("$.headers['x-webhook-signature'][0]").value("kept"))
+                .andReturn();
+        org.assertj.core.api.Assertions.assertThat(detail.getResponse().getContentAsString())
+                .doesNotContainIgnoringCase("x-hookbin-")
+                .doesNotContain("proxy-secret-that-must-never-be-stored");
+    }
+
+    @Test
     void rejectsInvalidViewerCredentials() throws Exception {
         MvcResult createResult = mockMvc.perform(post("/api/endpoints")
                         .contentType(MediaType.APPLICATION_JSON)

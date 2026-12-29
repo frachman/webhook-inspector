@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Language, LanguageToggle } from "../components/LanguageToggle";
@@ -47,7 +48,7 @@ export default function DocsPage() {
       }) }} />
       <header className="site-header">
         <div className="site-header-inner">
-          <a className="brand" href="https://mikrolyt.com"><span className="brand-mark">M</span><span className="wordmark">Hookbin <small>by Mikrolyt</small><span className="dot">.</span></span></a>
+          <a className="brand" href="https://mikrolyt.com"><Image className="brand-mark" src="/icon.svg" alt="" width={34} height={34} unoptimized /><span className="wordmark">Hookbin <small>by Mikrolyt</small><span className="dot">.</span></span></a>
           <LanguageToggle language={language} onChange={changeLanguage} label={language === "id" ? "Bahasa" : "Language"} />
         </div>
       </header>

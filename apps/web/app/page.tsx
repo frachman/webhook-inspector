@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, fetchJson } from "./api";
 import { Alert } from "./components/Alert";
@@ -372,7 +373,7 @@ export default function Home() {
     <>
       <header className="site-header">
         <div className="site-header-inner">
-          <a className="brand" href="https://mikrolyt.com"><span className="brand-mark">M</span><span className="wordmark">Hookbin <small>by Mikrolyt</small><span className="dot">.</span></span></a>
+          <a className="brand" href="https://mikrolyt.com"><Image className="brand-mark" src="/icon.svg" alt="" width={34} height={34} unoptimized /><span className="wordmark">Hookbin <small>by Mikrolyt</small><span className="dot">.</span></span></a>
           <LanguageToggle language={language} onChange={changeLanguage} label={t.htmlLanguageLabel} />
         </div>
       </header>
@@ -472,7 +473,7 @@ export default function Home() {
                   <li key={request.id}>
                     <button type="button" data-request-id={request.id} className={selectedRequest?.id === request.id ? "request active" : "request"} onClick={() => void selectRequest(request)}>
                       <span className="method">{request.method}</span>
-                      <span>{displayPath(request)}</span>
+                      <span className="path">{displayPath(request)}</span>
                       <small>{formatDate(request.createdAt, language)} · {request.bodySize} B</small>
                     </button>
                   </li>
@@ -527,8 +528,8 @@ function RequestPanel({ request, endpointUrl, language, stacked, onBack }: { req
     // Stacked: focus goes to the heading and "Back to list" returns to the request. Side by side: a labelled, focusable scroll region.
     <article className="detail" id="detail-panel" role="region" aria-labelledby="detail-heading" tabIndex={stacked ? undefined : 0}>
       {stacked && <button type="button" className="secondary back-button" onClick={onBack}>{t.backToList}</button>}
-      <h2 id="detail-heading" tabIndex={-1}><span className="method">{request.method}</span> {displayPath(request)}</h2>
-      <p className="muted">{request.contentType ?? t.noContentType} · {request.bodySize} B · {formatDate(request.createdAt, language)}</p>
+      <h2 id="detail-heading" tabIndex={-1}><span className="method">{request.method}</span> <span className="path">{displayPath(request)}</span></h2>
+      <p className="muted">{request.contentType ? <span className="content-type">{request.contentType}</span> : t.noContentType} · {request.bodySize} B · {formatDate(request.createdAt, language)}</p>
       <h3>{t.headers}</h3>
       <dl>
         {Object.entries(request.headers).map(([name, values]) => <div key={name}><dt>{name}</dt><dd>{values.join(", ")}</dd></div>)}

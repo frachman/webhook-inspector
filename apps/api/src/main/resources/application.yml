@@ -32,3 +32,6 @@ rate-limit:
   api-per-minute: ${WEBHOOK_API_RATE_LIMIT_PER_MINUTE:60}
   webhook-per-minute: ${WEBHOOK_CAPTURE_RATE_LIMIT_PER_MINUTE:120}
   max-tracked-keys: ${WEBHOOK_RATE_LIMIT_MAX_TRACKED_KEYS:10000}
+  # Shared secret sent by a reverse proxy in X-Hookbin-Proxy-Key. Empty (the
+  # default) keeps one bucket per peer address and ignores X-Hookbin-Client-IP.
+  trusted-proxy-key: ${HOOKBIN_PROXY_KEY:}
