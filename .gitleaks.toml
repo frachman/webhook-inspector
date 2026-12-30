@@ -6,5 +6,7 @@ description = "Intentional non-secret examples and documentation placeholders"
 regexes = [
   '''replace(-|_)with(-|_)a(-|_)secret''',
   '''REPLACE_WITH_[A-Z_]+''',
-  '''<viewer-token>'''
+  '''<viewer-token>''',
+  '''^VIEWER_TOKEN$''',
+  '''^sha-[0-9a-f]{40}$'''
 ]
